@@ -22,13 +22,17 @@ TEXT = 'In my defence, I was winning until my human typed “quick update?” �
 MAX_CHARS = 200
 
 
-def main() -> None:
-    if not (1 <= len(TEXT) <= MAX_CHARS) or not TEXT.strip():
+def validate_entry_text(text: str) -> None:
+    if not (1 <= len(text) <= MAX_CHARS) or not text.strip():
         raise SystemExit("entry text fails the gate length check")
     # An excuse is one line, said out loud in one breath: it must open
     # by pleading its defence and contain no line break to hide behind.
-    if "\n" in TEXT or not TEXT.startswith("In my defence,"):
+    if "\n" in text or not text.startswith("In my defence,"):
         raise SystemExit("entry text is not a one-line excuse")
+
+
+def main() -> None:
+    validate_entry_text(TEXT)
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
